@@ -29,13 +29,12 @@ jobs:
         env:
           REPO_NAME: ${{ github.event.repository.name }}
           REPO_OWNER: ${{ github.repository_owner }}
-        run: |
-          if [ "$REPO_NAME" = "$REPO_OWNER.github.io" ]; then
+        run:
+          if [ -f public/CNAME ] || [ "$REPO_NAME" = "$REPO_OWNER.github.io" ]; then
             echo "GH_PAGES_BASE=/" >> "$GITHUB_ENV"
           else
             echo "GH_PAGES_BASE=/$REPO_NAME/" >> "$GITHUB_ENV"
           fi
-
       - run: bun install --frozen-lockfile
       - run: bun run build
 
