@@ -31,5 +31,13 @@ export default defineConfig({
         }
       : {}),
   },
-  ...(isPagesBuild ? { vite: { base: pagesBase } } : {}),
+  // Outside Lovable, nitro would write to .output/; pin the folder the Pages workflow uploads.
+  ...(isPagesBuild
+    ? {
+        vite: { base: pagesBase },
+        nitro: {
+          output: { dir: "dist", publicDir: "dist/client", serverDir: "dist/server" },
+        },
+      }
+    : {}),
 });
